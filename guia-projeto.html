@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mercado do Povo FG — Guia do Projeto</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e10;
+    --surface: #18181b;
+    --surface2: #222226;
+    --border: #2e2e35;
+    --accent: #22c55e;
+    --accent2: #3b82f6;
+    --accent3: #f59e0b;
+    --text: #e4e4e7;
+    --muted: #71717a;
+    --danger: #ef4444;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.7; }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 0 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 200px;
+    background: radial-gradient(ellipse, rgba(34,197,94,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.3);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+    letter-spacing: 0.08em;
+  }
+  header h1 {
+    font-family: var(--mono);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  header h1 span { color: var(--accent); }
+  header p { color: var(--muted); font-size: 15px; margin-top: 0.5rem; }
+
+  /* NAV */
+  nav {
+    display: flex; gap: 4px; justify-content: center; flex-wrap: wrap;
+    padding: 1rem 1rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: rgba(14,14,16,0.95);
+    backdrop-filter: blur(8px); z-index: 10;
+  }
+  nav a {
+    color: var(--muted); text-decoration: none; font-size: 13px;
+    font-family: var(--mono); padding: 5px 12px; border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+    border: 1px solid transparent;
+  }
+  nav a:hover { background: var(--surface); color: var(--text); border-color: var(--border); }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 3rem 0; border-bottom: 1px solid var(--border); }
+  section:last-child { border-bottom: none; }
+  h2 {
+    font-family: var(--mono); font-size: 1.1rem; font-weight: 700;
+    color: var(--accent); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2::before {
+    content: '//'; color: var(--muted); font-weight: 400; font-size: 0.9rem;
+  }
+  h3 { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 0.5rem; }
+
+  /* CARDS DO GRUPO */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .member-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    transition: border-color 0.2s;
+  }
+  .member-card:hover { border-color: var(--accent2); }
+  .member-card.mentor { border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.04); }
+  .member-card.tbd { border-style: dashed; opacity: 0.6; }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 13px; font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .av-blue { background: rgba(59,130,246,0.15); color: var(--accent2); }
+  .av-green { background: rgba(34,197,94,0.12); color: var(--accent); }
+  .av-amber { background: rgba(245,158,11,0.12); color: var(--accent3); }
+  .av-gray { background: var(--surface2); color: var(--muted); }
+  .member-card .name { font-weight: 600; font-size: 14px; color: var(--text); }
+  .member-card .ra { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .member-card .github {
+    display: inline-block; margin-top: 8px;
+    font-family: var(--mono); font-size: 11px;
+    color: var(--accent2); text-decoration: none;
+    background: rgba(59,130,246,0.08); padding: 2px 8px; border-radius: 4px;
+  }
+  .role-tag {
+    display: inline-block; font-size: 10px; padding: 2px 7px;
+    border-radius: 4px; margin-top: 4px; font-family: var(--mono);
+  }
+  .tag-mentor { background: rgba(245,158,11,0.12); color: var(--accent3); }
+  .tag-dev { background: rgba(34,197,94,0.08); color: var(--accent); }
+
+  /* COMMITS */
+  .commit-list { display: flex; flex-direction: column; gap: 10px; }
+  .commit-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    padding: 0.9rem 1rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .commit-item.green { border-left-color: var(--accent); }
+  .commit-item.amber { border-left-color: var(--accent3); }
+  .commit-item.danger { border-left-color: var(--danger); }
+  .commit-who {
+    font-family: var(--mono); font-size: 11px;
+    background: var(--surface2); padding: 2px 8px; border-radius: 4px;
+    color: var(--muted); white-space: nowrap; min-width: 120px;
+  }
+  .commit-files { flex: 1; }
+  .commit-files code {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--accent); background: rgba(34,197,94,0.08);
+    padding: 1px 6px; border-radius: 4px; margin: 1px 2px; display: inline-block;
+  }
+  .commit-desc { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* GUIA DE TELAS */
+  .screen-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 12px;
+  }
+  .screen-title {
+    font-family: var(--mono); font-size: 15px; font-weight: 700;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .screen-file {
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .fn-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .fn-list li {
+    font-size: 13px; padding: 6px 10px;
+    background: var(--surface2); border-radius: 6px;
+    border: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .fn-name {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--accent2); min-width: 160px; flex-shrink: 0;
+  }
+  .fn-desc { color: var(--muted); }
+
+  /* GIT STEPS */
+  .step-list { counter-reset: steps; display: flex; flex-direction: column; gap: 10px; }
+  .step {
+    counter-increment: steps;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .step-num {
+    font-family: var(--mono); font-size: 12px; font-weight: 700;
+    color: var(--accent); background: rgba(34,197,94,0.1);
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .step-body { flex: 1; }
+  .step-body p { font-size: 14px; color: var(--text); margin-bottom: 6px; }
+  pre {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.8rem 1rem;
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    overflow-x: auto; line-height: 1.6;
+    white-space: pre-wrap; word-break: break-all;
+  }
+  pre .c { color: var(--muted); }
+  pre .h { color: var(--accent3); }
+  pre .b { color: var(--accent2); }
+
+  /* VIDEO / PROTOTIPO */
+  .embed-box {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    text-align: center;
+    color: var(--muted);
+    font-family: var(--mono); font-size: 13px;
+  }
+  .embed-box .icon { font-size: 2rem; margin-bottom: 0.75rem; display: block; }
+  .embed-box a { color: var(--accent2); text-decoration: underline; }
+
+  /* INFO BOX */
+  .info-box {
+    background: rgba(59,130,246,0.06);
+    border: 1px solid rgba(59,130,246,0.25);
+    border-radius: 8px; padding: 0.9rem 1rem; margin-top: 1rem;
+    font-size: 13px; color: var(--text);
+  }
+  .info-box strong { color: var(--accent2); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  footer span { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="badge">ADS — Projeto Integrador Python + Tkinter</div>
+    <h1>Mercado do Povo <span>FG</span></h1>
+    <p>Guia de commits, estudo do código e configuração do Git para o grupo</p>
+  </div>
+</header>
+
+<nav>
+  <a href="#grupo">Grupo</a>
+  <a href="#commits">Commits</a>
+  <a href="#telas">Telas &amp; Funções</a>
+  <a href="#git">Git Passo a Passo</a>
+  <a href="#video">Vídeo</a>
+  <a href="#prototipo">Protótipo</a>
+</nav>
+
+<!-- GRUPO -->
+<section id="grupo">
+  <div class="container">
+    <h2>Membros do grupo</h2>
+    <div class="team-grid">
+
+      <div class="member-card">
+        <div class="avatar av-blue">GF</div>
+        <div class="name">Gustavo Faber</div>
+        <div class="ra">RA: 1012613159</div>
+        <a class="github" href="https://github.com/Gustavo-Faber" target="_blank">@Gustavo-Faber</a>
+        <div><span class="role-tag tag-dev">dev</span></div>
+      </div>
+
+      <div class="member-card">
+        <div class="avatar av-blue">AM</div>
+        <div class="name">Andrey</div>
+        <div class="ra">RA: 1012613471</div>
+        <a class="github" href="https://github.com/Andreymn2007" target="_blank">@Andreymn2007</a>
+        <div><span class="role-tag tag-dev">dev</span></div>
+      </div>
+
+      <div class="member-card">
+        <div class="avatar av-blue">GP</div>
+        <div class="name">Golden</div>
+        <div class="ra">RA: 1012615625</div>
+        <a class="github" href="https://github.com/goldenpfp" target="_blank">@goldenpfp</a>
+        <div><span class="role-tag tag-dev">dev</span></div>
+      </div>
+
+      <div class="member-card">
+        <div class="avatar av-blue">SN</div>
+        <div class="name">Pedro</div>
+        <div class="ra">RA: 1012614869</div>
+        <a class="github" href="https://github.com/snwpdro" target="_blank">@snwpdro</a>
+        <div><span class="role-tag tag-dev">dev</span></div>
+      </div>
+
+      <div class="member-card">
+        <div class="avatar av-blue">LP</div>
+        <div class="name">Lopes</div>
+        <div class="ra">RA: 1012614853</div>
+        <a class="github" href="https://github.com/lopessdev7" target="_blank">@lopessdev7</a>
+        <div><span class="role-tag tag-dev">dev</span></div>
+      </div>
+
+      <div class="member-card tbd">
+        <div class="avatar av-gray">??</div>
+        <div class="name">A definir</div>
+        <div class="ra">RA: —</div>
+        <div style="font-size:12px; color: var(--muted); margin-top: 6px;">Membro 6 — aguardando info</div>
+        <div><span class="role-tag tag-dev">dev</span></div>
+      </div>
+
+      <div class="member-card tbd">
+        <div class="avatar av-gray">??</div>
+        <div class="name">A definir</div>
+        <div class="ra">RA: —</div>
+        <div style="font-size:12px; color: var(--muted); margin-top: 6px;">Membro 7 — aguardando info</div>
+        <div><span class="role-tag tag-dev">dev</span></div>
+      </div>
+
+      <div class="member-card mentor">
+        <div class="avatar av-amber">NE</div>
+        <div class="name">Neto</div>
+        <div class="ra">RA: 1012510828</div>
+        <div style="font-size:12px; color: var(--muted); margin-top: 4px;">Mentor do grupo</div>
+        <div><span class="role-tag tag-mentor">mentor</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMMITS -->
+<section id="commits">
+  <div class="container">
+    <h2>Divisão de commits</h2>
+    <p style="font-size:14px; color: var(--muted); margin-bottom: 1.5rem;">
+      Cada membro commita o(s) arquivo(s) abaixo. Mesmo que mais de um tenha trabalhado num arquivo, o responsável listado abaixo é quem faz o commit final dele.
+    </p>
+    <div class="commit-list">
+
+      <div class="commit-item green">
+        <div class="commit-who">@Gustavo-Faber</div>
+        <div class="commit-files">
+          <code>database.py</code>
+          <div class="commit-desc">Toda a camada de dados: criação das tabelas, produtos de exemplo, busca, listagem, cadastro, atualização, exclusão e registro de vendas.</div>
+        </div>
+      </div>
+
+      <div class="commit-item">
+        <div class="commit-who">@Andreymn2007</div>
+        <div class="commit-files">
+          <code>login.py</code>
+          <div class="commit-desc">Tela de login com os campos usuário/senha, bind de teclado e chamada de autenticação.</div>
+        </div>
+      </div>
+
+      <div class="commit-item amber">
+        <div class="commit-who">@goldenpfp</div>
+        <div class="commit-files">
+          <code>principal.py</code>
+          <div class="commit-desc">Tela principal do caixa: campo de código, carrinho (Treeview), cálculo de total/troco e finalização de venda.</div>
+        </div>
+      </div>
+
+      <div class="commit-item danger">
+        <div class="commit-who">@snwpdro</div>
+        <div class="commit-files">
+          <code>produtos.py</code>
+          <div class="commit-desc">Tela de gestão de produtos: formulário cadastro/edição, lista, seleção e exclusão.</div>
+        </div>
+      </div>
+
+      <div class="commit-item">
+        <div class="commit-who">@lopessdev7</div>
+        <div class="commit-files">
+          <code>config.py</code> <code>main.py</code> <code>README.md</code>
+          <div class="commit-desc">Configurações globais de cores/fontes, ponto de entrada da aplicação, roteamento de telas e arquivo README do repositório.</div>
+        </div>
+      </div>
+
+      <div class="commit-item" style="border-left-color: var(--muted); opacity:0.65;">
+        <div class="commit-who">Membro 6</div>
+        <div class="commit-files">
+          <code>a definir</code>
+          <div class="commit-desc">Aguardando identificação do membro para atribuição.</div>
+        </div>
+      </div>
+
+      <div class="commit-item" style="border-left-color: var(--muted); opacity:0.65;">
+        <div class="commit-who">Membro 7</div>
+        <div class="commit-files">
+          <code>a definir</code>
+          <div class="commit-desc">Aguardando identificação do membro para atribuição.</div>
+        </div>
+      </div>
+
+    </div>
+    <div class="info-box" style="margin-top:1rem;">
+      <strong>Dica:</strong> Depois de clonar, cada membro cria uma branch com seu nome (<code style="font-family:monospace; color: var(--accent);">git checkout -b nome/arquivo</code>), commita o arquivo correspondente e abre um Pull Request para a branch <code style="font-family:monospace; color: var(--accent);">main</code>. O mentor (Neto) faz o merge.
+    </div>
+  </div>
+</section>
+
+<!-- TELAS E FUNÇÕES -->
+<section id="telas">
+  <div class="container">
+    <h2>Guia de estudo — telas e funções</h2>
+
+    <!-- config.py -->
+    <div class="screen-card">
+      <div class="screen-title">config.py</div>
+      <div class="screen-file">📄 Arquivo de configuração global</div>
+      <p style="font-size:13px; color: var(--muted); margin-bottom: 0.75rem;">
+        Não é uma tela — é um arquivo de constantes. Define todas as cores usadas no app e o nome do banco de dados. Qualquer arquivo pode importar daqui sem duplicar valores.
+      </p>
+      <ul class="fn-list">
+        <li><span class="fn-name">Cores (BRANCO, PRETO…)</span><span class="fn-desc">Strings hexadecimais usadas em todos os widgets Tkinter para manter o visual consistente.</span></li>
+        <li><span class="fn-name">FONTE</span><span class="fn-desc">Nome da fonte padrão ("Segoe UI") importado em todo lugar onde há texto.</span></li>
+        <li><span class="fn-name">DB_PATH</span><span class="fn-desc">Caminho do arquivo SQLite (<code style="font-family:monospace">mercado.db</code>). Altere aqui para mudar onde o banco fica salvo.</span></li>
+        <li><span class="fn-name">USUARIO / SENHA</span><span class="fn-desc">Credenciais hardcoded para o login. Em produção real, ficaria num banco com hash — mas para fins didáticos está assim.</span></li>
+      </ul>
+    </div>
+
+    <!-- database.py -->
+    <div class="screen-card">
+      <div class="screen-title">database.py</div>
+      <div class="screen-file">📄 Camada de dados (SQLite)</div>
+      <p style="font-size:13px; color: var(--muted); margin-bottom: 0.75rem;">
+        Gerencia toda a persistência. Usa a biblioteca <code style="font-family:monospace">sqlite3</code> nativa do Python. Cada função abre a conexão, executa o comando e fecha — padrão simples sem ORM.
+      </p>
+      <ul class="fn-list">
+        <li><span class="fn-name">inicializar()</span><span class="fn-desc">Cria as tabelas <code style="font-family:monospace">produtos</code> e <code style="font-family:monospace">vendas</code> se ainda não existirem. Insere 8 produtos de exemplo com INSERT OR IGNORE (não duplica se já existir).</span></li>
+        <li><span class="fn-name">buscar_por_codigo()</span><span class="fn-desc">Recebe um código de barras como string e retorna a linha do produto (tupla) ou None. Usada na hora de adicionar item ao carrinho.</span></li>
+        <li><span class="fn-name">listar_produtos()</span><span class="fn-desc">Retorna todos os produtos ordenados por nome. Usada pela TelaProdutos para popular a Treeview.</span></li>
+        <li><span class="fn-name">cadastrar()</span><span class="fn-desc">Insere um novo produto. Retorna (True, mensagem) em caso de sucesso ou (False, mensagem) se o código já existe (IntegrityError).</span></li>
+        <li><span class="fn-name">atualizar()</span><span class="fn-desc">Atualiza nome, preço e estoque de um produto pelo seu id interno. O código de barras não pode ser alterado.</span></li>
+        <li><span class="fn-name">excluir()</span><span class="fn-desc">Remove um produto pelo id. Atenção: não verifica se o produto já foi vendido — exclusão permanente.</span></li>
+        <li><span class="fn-name">salvar_venda()</span><span class="fn-desc">Registra a venda com data/hora, total, valor pago, troco e texto dos itens. Usado ao finalizar o caixa.</span></li>
+      </ul>
+    </div>
+
+    <!-- login.py -->
+    <div class="screen-card">
+      <div class="screen-title">TelaLogin — login.py</div>
+      <div class="screen-file">📄 views/login.py</div>
+      <p style="font-size:13px; color: var(--muted); margin-bottom: 0.75rem;">
+        Primeira tela que aparece ao abrir o app. Mostra o nome do mercado, dois campos e um botão Entrar.
+      </p>
+      <ul class="fn-list">
+        <li><span class="fn-name">__init__()</span><span class="fn-desc">Construtor da classe. Herda de <code style="font-family:monospace">tk.Frame</code>, define a cor de fundo e chama <code style="font-family:monospace">_build()</code>.</span></li>
+        <li><span class="fn-name">_build()</span><span class="fn-desc">Cria toda a interface: label do título, card branco central com os campos usuário e senha, botão Entrar. Também configura o bind de Enter nos campos para melhorar a usabilidade.</span></li>
+        <li><span class="fn-name">_login()</span><span class="fn-desc">Lê os campos e chama <code style="font-family:monospace">app.fazer_login()</code>, passando os valores digitados. O App central decide se os dados estão certos.</span></li>
+      </ul>
+    </div>
+
+    <!-- principal.py -->
+    <div class="screen-card">
+      <div class="screen-title">TelaPrincipal — principal.py</div>
+      <div class="screen-file">📄 views/principal.py</div>
+      <p style="font-size:13px; color: var(--muted); margin-bottom: 0.75rem;">
+        Tela do caixa. Leitura de código de barras, carrinho de compras, cálculo automático de total e troco, finalização da venda.
+      </p>
+      <ul class="fn-list">
+        <li><span class="fn-name">_build()</span><span class="fn-desc">Monta a barra de topo com botões "Produtos" e "Sair", o campo de código, campo de quantidade, Treeview do carrinho e a área de pagamento/troco.</span></li>
+        <li><span class="fn-name">ao_abrir()</span><span class="fn-desc">Chamada pelo App toda vez que a tela é exibida. Dá foco ao campo de código para o operador já poder digitar.</span></li>
+        <li><span class="fn-name">_adicionar()</span><span class="fn-desc">Valida o código e a quantidade, busca o produto no banco via <code style="font-family:monospace">buscar_por_codigo()</code>. Se o produto já está no carrinho, soma a quantidade; senão, insere novo item. Depois chama <code style="font-family:monospace">_atualizar_tree()</code>.</span></li>
+        <li><span class="fn-name">_atualizar_tree()</span><span class="fn-desc">Limpa e repopula a Treeview com base na lista <code style="font-family:monospace">app.carrinho</code>. Recalcula e exibe o total.</span></li>
+        <li><span class="fn-name">_remover()</span><span class="fn-desc">Remove o item selecionado na Treeview do carrinho e atualiza a exibição.</span></li>
+        <li><span class="fn-name">_finalizar()</span><span class="fn-desc">Verifica se o carrinho tem itens, valida o valor pago, calcula o troco, salva a venda no banco, exibe confirmação e limpa o carrinho.</span></li>
+      </ul>
+    </div>
+
+    <!-- produtos.py -->
+    <div class="screen-card">
+      <div class="screen-title">TelaProdutos — produtos.py</div>
+      <div class="screen-file">📄 views/produtos.py</div>
+      <p style="font-size:13px; color: var(--muted); margin-bottom: 0.75rem;">
+        Tela de gerenciamento do estoque. CRUD completo de produtos com formulário e lista interativa.
+      </p>
+      <ul class="fn-list">
+        <li><span class="fn-name">_build()</span><span class="fn-desc">Cria a barra de topo, o formulário de cadastro/edição (4 campos), os botões Salvar/Novo/Excluir e a Treeview da lista de produtos.</span></li>
+        <li><span class="fn-name">ao_abrir()</span><span class="fn-desc">Toda vez que a tela abre, recarrega a lista do banco e limpa o formulário.</span></li>
+        <li><span class="fn-name">_carregar()</span><span class="fn-desc">Busca todos os produtos com <code style="font-family:monospace">listar_produtos()</code> e popula a Treeview.</span></li>
+        <li><span class="fn-name">_ao_selecionar()</span><span class="fn-desc">Evento disparado ao clicar num produto da lista. Preenche o formulário com os dados do item selecionado e bloqueia o campo de código (não se pode alterar código de um produto existente).</span></li>
+        <li><span class="fn-name">_limpar()</span><span class="fn-desc">Reseta o formulário para o modo de cadastro de novo produto (limpa campos, remove seleção).</span></li>
+        <li><span class="fn-name">_salvar()</span><span class="fn-desc">Valida todos os campos. Se <code style="font-family:monospace">_id_selecionado</code> existe, chama <code style="font-family:monospace">atualizar()</code>; senão, chama <code style="font-family:monospace">cadastrar()</code>. Exibe mensagem de sucesso ou erro.</span></li>
+        <li><span class="fn-name">_excluir()</span><span class="fn-desc">Pede confirmação e chama <code style="font-family:monospace">excluir()</code> com o id selecionado.</span></li>
+      </ul>
+    </div>
+
+    <!-- main.py -->
+    <div class="screen-card">
+      <div class="screen-title">App — main.py</div>
+      <div class="screen-file">📄 main.py (ponto de entrada)</div>
+      <p style="font-size:13px; color: var(--muted); margin-bottom: 0.75rem;">
+        É o "controlador" da aplicação. Cria a janela principal, instancia todas as telas de uma vez e controla qual está visível.
+      </p>
+      <ul class="fn-list">
+        <li><span class="fn-name">__init__()</span><span class="fn-desc">Cria a janela (título, tamanho, cor). Instancia TelaLogin, TelaPrincipal e TelaProdutos, empilha todas no mesmo grid e exibe a TelaLogin.</span></li>
+        <li><span class="fn-name">mostrar_tela(nome)</span><span class="fn-desc">Usa <code style="font-family:monospace">tkraise()</code> para trazer a tela indicada para frente. Se a tela tiver método <code style="font-family:monospace">ao_abrir()</code>, chama ele.</span></li>
+        <li><span class="fn-name">fazer_login()</span><span class="fn-desc">Compara usuário/senha com as constantes de <code style="font-family:monospace">config.py</code>. Se correto, redireciona para TelaPrincipal.</span></li>
+        <li><span class="fn-name">fazer_logout()</span><span class="fn-desc">Pede confirmação, limpa o carrinho, anula o usuário logado e volta para TelaLogin.</span></li>
+        <li><span class="fn-name">carrinho</span><span class="fn-desc">Lista compartilhada entre telas. Cada item é um dicionário com codigo, nome, preco e qtd.</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- GIT PASSO A PASSO -->
+<section id="git">
+  <div class="container">
+    <h2>Git — passo a passo completo</h2>
+    <p style="font-size:14px; color: var(--muted); margin-bottom: 2rem;">
+      Do zero até o push do seu arquivo. Siga os passos na ordem.
+    </p>
+
+    <div class="step-list">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <p><strong style="color:#fff">Instale o Git</strong> — se ainda não tiver</p>
+          <pre><span class="c"># Windows: baixe em https://git-scm.com e instale
+# Confirme que instalou:</span>
+git --version</pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <p><strong style="color:#fff">Configure nome e email</strong> — só precisa fazer uma vez</p>
+          <pre>git config --global user.name <span class="h">"Seu Nome"</span>
+git config --global user.email <span class="h">"seu@email.com"</span></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <p><strong style="color:#fff">Gere a chave SSH</strong></p>
+          <pre><span class="c"># Gere a chave (troque pelo seu email do GitHub):</span>
+ssh-keygen -t ed25519 -C <span class="h">"seu@email.com"</span>
+<span class="c"># Pressione Enter em tudo (não precisa colocar senha)
+
+# Copie o conteúdo da chave pública:</span>
+<span class="b">cat ~/.ssh/id_ed25519.pub</span>
+<span class="c"># No Windows (Git Bash):</span>
+cat /c/Users/SeuUsuario/.ssh/id_ed25519.pub</pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <p><strong style="color:#fff">Adicione a chave no GitHub</strong></p>
+          <pre><span class="c"># 1. Acesse github.com → clique na sua foto → Settings
+# 2. No menu lateral: SSH and GPG keys
+# 3. Clique em "New SSH key"
+# 4. Título: "Meu PC" (ou qualquer nome)
+# 5. Cole o conteúdo copiado no passo anterior
+# 6. Clique em "Add SSH key"
+
+# Teste a conexão:</span>
+ssh -T git@github.com
+<span class="c"># Deve aparecer: Hi [seu-usuario]! You've successfully authenticated...</span></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <p><strong style="color:#fff">Clone o repositório do projeto</strong></p>
+          <pre><span class="c"># Navegue até onde quer salvar o projeto:</span>
+cd ~/Documents
+<span class="c"># Clone via SSH (troque pela URL real do repo do grupo):</span>
+git clone git@github.com:<span class="h">USUARIO-DO-GRUPO</span>/mercado-povo-fg.git
+<span class="c"># Entre na pasta:</span>
+cd mercado-povo-fg</pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <p><strong style="color:#fff">Crie sua branch antes de mexer em qualquer coisa</strong></p>
+          <pre><span class="c"># Formato: nome/arquivo-que-vai-commitar</span>
+git checkout -b <span class="h">gustavo/database</span>
+<span class="c"># ou:</span>
+git checkout -b <span class="h">andrey/login</span>
+<span class="c"># Confirme que está na branch certa:</span>
+git branch</pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <p><strong style="color:#fff">Copie seu arquivo para a pasta e faça o commit</strong></p>
+          <pre><span class="c"># Veja o que mudou:</span>
+git status
+
+<span class="c"># Adicione APENAS o seu arquivo (não o projeto todo):</span>
+git add <span class="h">database.py</span>
+<span class="c"># ou:</span>
+git add <span class="h">login.py</span>
+
+<span class="c"># Commite com uma mensagem descritiva:</span>
+git commit -m <span class="h">"feat: adiciona camada de banco de dados (database.py)"</span></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">8</div>
+        <div class="step-body">
+          <p><strong style="color:#fff">Envie sua branch para o GitHub</strong></p>
+          <pre><span class="c"># Substitua pelo nome da sua branch:</span>
+git push origin <span class="h">gustavo/database</span></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">9</div>
+        <div class="step-body">
+          <p><strong style="color:#fff">Abra um Pull Request no GitHub</strong></p>
+          <pre><span class="c"># 1. Acesse o repositório no github.com
+# 2. Vai aparecer um banner amarelo: "Compare & pull request"
+# 3. Clique nele
+# 4. Título: "feat: [seu nome] — [arquivo commitado]"
+# 5. Clique em "Create pull request"
+# 6. Avisa o Neto para fazer o merge :)</span></pre>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">10</div>
+        <div class="step-body">
+          <p><strong style="color:#fff">Atualize sua cópia local depois dos merges</strong></p>
+          <pre><span class="c"># Volte para a main:</span>
+git checkout main
+<span class="c"># Puxe as atualizações dos outros:</span>
+git pull origin main</pre>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="info-box">
+      <strong>Atenção:</strong> Nunca dê <code style="font-family:monospace">git push origin main</code> direto. Sempre crie uma branch, commita e abra Pull Request. Isso evita conflito com o trabalho dos colegas.
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video">
+  <div class="container">
+    <h2>Vídeo explicativo</h2>
+    <div class="embed-box">
+      <span class="icon">🎬</span>
+      <p>Espaço reservado para o vídeo explicativo do projeto.</p>
+      <p style="margin-top: 8px; font-size: 12px;">
+        Substitua este bloco pelo embed do YouTube, Google Drive ou link direto:<br>
+        <a href="#">&lt;— cole aqui a URL do vídeo —&gt;</a>
+      </p>
+      <p style="margin-top: 1rem; font-size: 12px; color: var(--muted);">
+        Para embed YouTube: <code style="font-family:monospace">&lt;iframe width="100%" height="400" src="https://www.youtube.com/embed/VIDEO_ID"&gt;&lt;/iframe&gt;</code>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PROTOTIPO -->
+<section id="prototipo">
+  <div class="container">
+    <h2>Protótipo — Figma</h2>
+    <div class="embed-box">
+      <span class="icon">🎨</span>
+      <p>Espaço reservado para o protótipo no Figma.</p>
+      <p style="margin-top: 8px; font-size: 12px;">
+        Quando o Figma estiver pronto, substitua por:<br>
+        <a href="#">&lt;— cole aqui o link do Figma —&gt;</a>
+      </p>
+      <p style="margin-top: 1rem; font-size: 12px; color: var(--muted);">
+        Para embed Figma: <code style="font-family:monospace">&lt;iframe src="https://www.figma.com/embed?embed_host=share&url=URL_DO_FIGMA" width="100%" height="500"&gt;&lt;/iframe&gt;</code>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Mercado do Povo FG — ADS · Projeto Integrador Python + Tkinter · Mentor: <span>Neto</span></p>
+</footer>
+
+</body>
+</html>
